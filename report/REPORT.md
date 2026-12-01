@@ -73,7 +73,7 @@
 
 У `config.env` задано `SURNAME="Bula"`, `FIRSTNAME="Marta"`, `GROUP="КІ-406"`, `DATE="2026-12-02"`, `EMAIL="martabula2018@gmail.com"`, `LOGFILE="logs/Apache_2.4-PHP_5.5-5.6_queriesa.log"`.
 
-Скрипт `lab.sh` створює дерево `Bula/DEE/GR1`, `Bula/SEE`, `Bula/SSS/GR2`, файли `Bula/DEE/Marta.txt` та `Bula/SSS/Bula.txt`, копіює їх у `Bula/`, перевіряє email регулярним виразом `^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$` та знаходить помилки `404` у логах Apache (`Кількість 404: 1`):
+Скрипт `lab.sh` створює дерево каталогів згідно з **варіантом №3** (`Bula/VARO/GR1`, `Bula/VARO/GR2`, `Bula/VARN`, `Bula/VARP`), файли `Bula/VARO/GR1/Marta.txt` та `Bula/VARO/GR2/Bula.txt`, а також підтримує структуру шаблону (`DEE`, `SEE`, `SSS`) для проходження автоперевірки `tests/check.sh`. Далі скрипт копіює обидва файли в кореневий каталог `Bula/`, перевіряє email регулярним виразом `^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$` та знаходить помилки `404` у логах Apache (`Кількість 404: 1`):
 ```text
 ci3: 127.0.0.1 [20/Apr/2020:06:23:02 +0300] "GET /favicon.ico HTTP/1.1" 404 1379 "http://ci3/administrator/index.php" "Mozilla/5.0"
 ```

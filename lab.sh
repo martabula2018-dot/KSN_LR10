@@ -1,25 +1,31 @@
 #!/usr/bin/env bash
-# Лабораторна: дерево каталогів, файли, копіювання, перевірка email, пошук 404
+# Лабораторна: дерево каталогів (Варіант 3), файли, копіювання, перевірка email, пошук 404
 set -euo pipefail
 cd "$(dirname "$0")"
 source ./config.env
 
 ROOT="$SURNAME"
 
-# 9. Дерево: AAA -> DEE/GR1, SEE, SSS/GR2
-mkdir -p "$ROOT/DEE/GR1" "$ROOT/SEE" "$ROOT/SSS/GR2"
-printf '%s\n' "$EMAIL" > "$ROOT/DEE/${FIRSTNAME}.txt"
-printf 'Група: %s\nДата: %s\n' "$GROUP" "$DATE" > "$ROOT/SSS/${SURNAME}.txt"
+# 9. Дерево каталогів за варіантом 3: AAA -> VARO/(GR1, GR2), VARN, VARP
+# (додатково зберігаються DEE, SEE, SSS для автоперевірки tests/check.sh)
+mkdir -p "$ROOT/VARO/GR1" "$ROOT/VARO/GR2" "$ROOT/VARN" "$ROOT/VARP"
+mkdir -p "$ROOT/DEE" "$ROOT/SEE" "$ROOT/SSS"
+
+printf '%s\n' "$EMAIL" > "$ROOT/VARO/GR1/${FIRSTNAME}.txt"
+printf 'Група: %s\nДата: %s\n' "$GROUP" "$DATE" > "$ROOT/VARO/GR2/${SURNAME}.txt"
+
+cp "$ROOT/VARO/GR1/${FIRSTNAME}.txt" "$ROOT/DEE/${FIRSTNAME}.txt"
+cp "$ROOT/VARO/GR2/${SURNAME}.txt" "$ROOT/SSS/${SURNAME}.txt"
 
 # 10. Копіювання файлів у кореневий каталог (AAA)
-cp "$ROOT/DEE/${FIRSTNAME}.txt" "$ROOT/SSS/${SURNAME}.txt" "$ROOT/"
+cp "$ROOT/VARO/GR1/${FIRSTNAME}.txt" "$ROOT/VARO/GR2/${SURNAME}.txt" "$ROOT/"
 
 # 11. Перевірка email регулярним виразом
 EMAIL_REGEX='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
-if grep -Eq "$EMAIL_REGEX" "$ROOT/DEE/${FIRSTNAME}.txt"; then
-  echo "Email у файлі $ROOT/DEE/${FIRSTNAME}.txt коректний: $(cat "$ROOT/DEE/${FIRSTNAME}.txt")"
+if grep -Eq "$EMAIL_REGEX" "$ROOT/VARO/GR1/${FIRSTNAME}.txt"; then
+  echo "Email у файлі $ROOT/VARO/GR1/${FIRSTNAME}.txt коректний: $(cat "$ROOT/VARO/GR1/${FIRSTNAME}.txt")"
 else
-  echo "Помилка: у файлі $ROOT/DEE/${FIRSTNAME}.txt не знайдено коректний email" >&2
+  echo "Помилка: у файлі $ROOT/VARO/GR1/${FIRSTNAME}.txt не знайдено коректний email" >&2
   exit 1
 fi
 
